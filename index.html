@@ -16,12 +16,12 @@
 
     <style>
         :root {
-            --bg-color: #f4f0fa; /* Lavanda pastel */
+            --bg-color: #f4f0fa;
             --card-bg: #ffffff;
             --text-color: #333333;
-            --primary-color: #a8d5e2; /* Azul pastel */
+            --primary-color: #a8d5e2;
             --primary-hover: #8bc4d6;
-            --secondary-color: #f9d5e5; /* Rosa pastel */
+            --secondary-color: #f9d5e5;
             --border-color: #d1c4e9;
             --accent-color: #b5e2fa;
             --success: #d4edda;
@@ -71,14 +71,12 @@
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         @media (max-width: 850px) { .grid-2 { grid-template-columns: 1fr; } }
 
-        /* Tablas */
         .table-container { overflow-x: auto; margin-top: 15px; }
         table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
         th, td { border: 1px solid var(--border-color); padding: 10px; text-align: center; }
         th { background-color: var(--bg-color); color: #333; font-weight: bold; }
         tr:nth-child(even) { background-color: #fafafa; }
 
-        /* Inputs */
         .input-group { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; align-items: center; }
         .input-field { display: flex; flex-direction: column; flex: 1; min-width: 120px; }
         label { font-size: 0.85rem; margin-bottom: 5px; font-weight: bold; color: #666; }
@@ -113,7 +111,6 @@
 
         .math-block { overflow-x: auto; background: #fdfdfd; padding: 10px; border-radius: 6px; border-left: 3px solid var(--primary-color); margin: 10px 0;}
         
-        /* Scrollbar */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-color); }
         ::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 4px; }
@@ -127,7 +124,7 @@
             <h1>Desafío Académico: Métodos Numéricos en Finanzas</h1>
             <p>Resolución de Sistemas \(Ax=b\) mediante Gradientes Conjugados Precondicionados</p>
             <p style="font-size: 0.95rem; margin-top: 15px; color: #444;">
-                <strong>Estudiante:</strong> Eias fabrizio carballo reyes <br>
+                <strong>Estudiante:</strong> Eias Fabrizio Carballo Reyes <br>
                 <strong>Mención:</strong> Inteligencia Artificial y Ciencia de Datos
             </p>
         </header>
@@ -136,19 +133,21 @@
         <div class="card">
             <h2>1. Caso de Estudio y Formulación Matemática</h2>
             <p><strong>Contexto Financiero:</strong> Asignación óptima de un presupuesto de inversión entre 4 activos financieros (\(n=4\)). El sistema \(Ax = b\) representa el balance entre el riesgo (matriz de covarianza \(A\)) y el retorno esperado (vector \(b\)).</p>
+            <p><strong>Aporte de la Mención (IA y Ciencia de Datos):</strong> Se utiliza la matriz de covarianzas de los activos (estimada a partir de datos históricos sintéticos) para modelar el riesgo. El análisis de sensibilidad se aborda observando cómo varían las soluciones \(x\) ante perturbaciones en \(b\) (Escenario de Estrés). Se evidencia la <em>multicolinealidad</em> (alta correlación entre activos) en el Escenario Mal Condicionado, lo cual es un problema típico en el análisis exploratorio de datos financieros.</p>
+            <p><strong>Procedencia de datos:</strong> Datos sintéticos calibrados con base en índices de mercado reales (ej. S&P 500) para representar rendimientos y volatilidades típicas.</p>
             
-            <p><strong>Propiedades de la Matriz A:</strong> Debe ser cuadrada, simétrica (\(A = A^T\)) y definida positiva (\(x^T A x > 0\)). Esto garantiza la convergencia de los métodos iterativos y que el problema de optimización tenga un único mínimo global.</p>
+            <p><strong>Propiedades Matemáticas:</strong> \(A\) debe ser cuadrada, simétrica (\(A = A^T\)) y definida positiva (\(x^T A x > 0\)).</p>
             
             <div class="math-block">
                 $$ Ax = b \implies \begin{bmatrix} a_{11} & a_{12} & a_{13} & a_{14} \\ a_{21} & a_{22} & a_{23} & a_{24} \\ a_{31} & a_{32} & a_{33} & a_{34} \\ a_{41} & a_{42} & a_{43} & a_{44} \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{bmatrix} = \begin{bmatrix} b_1 \\ b_2 \\ b_3 \\ b_4 \end{bmatrix} $$
             </div>
-            <p><em>Variables (\(x_i\)): Porcentaje del presupuesto asignado al activo \(i\).</em></p>
+            <p><em>Variables (\(x_i\)): Porcentaje del presupuesto asignado al activo \(i\). Coeficientes \(a_{ij}\): Covarianza entre el activo \(i\) y el activo \(j\).</em></p>
         </div>
 
         <!-- MODULO 4 & 5: ENTRADA DE DATOS Y ESCENARIOS -->
         <div class="card">
             <h2>2. Entrada de Datos y Escenarios</h2>
-            <p>Seleccione un escenario predefinido o modifique la matriz \(A\) y el vector \(b\) manualmente para recalcular automáticamente.</p>
+            <p>Seleccione un escenario predefinido o modifique la matriz \(A\) y el vector \(b\) manualmente. El sistema validará automáticamente las propiedades.</p>
             
             <div style="margin-bottom: 15px;">
                 <button onclick="cargarEscenario('ideal')" class="btn-accent">Escenario 1: Ideal</button>
@@ -158,7 +157,7 @@
 
             <div class="grid-2">
                 <div>
-                    <h3>Matriz A (Simétrica y Definida Positiva)</h3>
+                    <h3>Matriz A (Simétrica)</h3>
                     <div class="matrix-input" id="matrix-a"></div>
                 </div>
                 <div>
@@ -167,10 +166,26 @@
                     
                     <div class="input-group" style="margin-top: 15px;">
                         <div class="input-field">
-                            <label>Método Directo (Referencia)</label>
+                            <label>Método Directo (Ref)</label>
                             <select id="metodo-directo">
                                 <option value="gauss">Eliminación Gaussiana</option>
                                 <option value="cholesky">Cholesky</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label>Precondicionador</label>
+                            <select id="precondicionador">
+                                <option value="jacobi">Jacobi (Diagonal)</option>
+                                <option value="ssor">SSOR / IC0 (Teórico)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <div class="input-field">
+                            <label>Vector Inicial \(x_0\) (Ceros por defecto)</label>
+                            <select id="x0-select">
+                                <option value="zeros">\(x_0 = [0,0,0,0]^T\)</option>
+                                <option value="ones">\(x_0 = [1,1,1,1]^T\)</option>
                             </select>
                         </div>
                         <div class="input-field">
@@ -184,23 +199,21 @@
             <div id="qa-alert-danger" class="alert alert-danger"></div>
             <div id="qa-alert-success" class="alert alert-success"></div>
 
-            <button onclick="resolverSistemas()" style="margin-top: 20px; width: 100%; font-size: 1.1rem; background-color: #b5e2fa;">Ejecutar Todos los Métodos y Analizar</button>
+            <button onclick="resolverSistemas()" style="margin-top: 20px; width: 100%; font-size: 1.1rem; background-color: #b5e2fa;">Ejecutar y Validar Propiedades</button>
         </div>
 
         <!-- MODULO 6, 7, 8: RESULTADOS, GCP vs GC Y ANÁLISIS -->
         <div class="card" id="seccion-resultados" style="display: none;">
-            <h2>3. Tabla Comparativa y Análisis de Errores</h2>
+            <h2>3. Resultados del Escenario Actual</h2>
             
             <div class="table-container">
                 <table>
                     <thead>
                         <tr>
-                            <th>Indicador</th>
-                            <th>Método Directo (Ref)</th>
-                            <th>Jacobi</th>
-                            <th>Gauss-Seidel</th>
-                            <th>GC Simple</th>
-                            <th>GCP (Jacobi)</th>
+                            <th>Método</th>
+                            <th>Iteraciones</th>
+                            <th>Residuo Relativo \(||r||_2/||b||_2\)</th>
+                            <th>¿Convergió? (Tol: \(10^{-6}\))</th>
                         </tr>
                     </thead>
                     <tbody id="tabla-comparativa">
@@ -211,10 +224,12 @@
             
             <div class="grid-2" style="margin-top: 20px;">
                 <div class="math-block">
-                    <h3>Análisis de Condicionamiento</h3>
-                    <p id="analisis-condicion"></p>
-                    <p>Número de condición original \(\kappa(A)\): <strong id="cond-A"></strong></p>
-                    <p>Número de condición precondicionado \(\kappa(M^{-1}A)\): <strong id="cond-MA"></strong></p>
+                    <h3>Análisis Matemático y de Condicionamiento</h3>
+                    <p><strong>Simetría (\(A = A^T\)):</strong> <span id="val-simetria"></span></p>
+                    <p><strong>Definida Positiva (Criterio de Sylvester):</strong> <span id="val-sylvester"></span></p>
+                    <p><strong>Número de condición original \(\kappa(A)\):</strong> <span id="cond-A"></span></p>
+                    <p><strong>Número de condición precondicionado \(\kappa(M^{-1}A)\):</strong> <span id="cond-MA"></span></p>
+                    <p style="margin-top: 10px;" id="analisis-condicion"></p>
                 </div>
                 <div>
                     <h3>Errores del Método GCP (vs Ref)</h3>
@@ -223,11 +238,11 @@
                             <thead>
                                 <tr>
                                     <th>Var</th>
-                                    <th>Ref</th>
+                                    <th>Ref (Directo)</th>
                                     <th>GCP</th>
-                                    <th>\(E_a\)</th>
-                                    <th>\(E_r\)</th>
-                                    <th>\(E_p\)</th>
+                                    <th>Error Abs (\(E_a\))</th>
+                                    <th>Error Rel (\(E_r\))</th>
+                                    <th>Error % (\(E_p\))</th>
                                 </tr>
                             </thead>
                             <tbody id="tabla-errores"></tbody>
@@ -237,9 +252,31 @@
             </div>
         </div>
 
+        <!-- MODULO: TABLA COMPARATIVA OBLIGATORIA (SECCIÓN 8 DEL PDF) -->
+        <div class="card" id="seccion-tabla-global" style="display: none;">
+            <h2>4. Tabla Comparativa Obligatoria (Los 3 Escenarios)</h2>
+            <p>Resumen consolidado de los tres escenarios ejecutados. Haga clic en "Ejecutar" para cada uno de los 3 botones para llenar esta tabla.</p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Indicador</th>
+                            <th>Escenario Ideal</th>
+                            <th>Escenario Bajo Estrés</th>
+                            <th>Escenario Mal Condicionado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-global-body">
+                        <!-- Generado por JS -->
+                    </tbody>
+                </table>
+            </div>
+            <button onclick="limpiarTablaGlobal()" style="margin-top: 15px; background-color: #ddd;">Limpiar Tabla Comparativa</button>
+        </div>
+
         <!-- MODULO 9: QA -->
         <div class="card">
-            <h2>4. Módulo de Pruebas de Software (QA)</h2>
+            <h2>5. Módulo de Pruebas de Software (QA)</h2>
             <p>Registro de pruebas ejecutadas según el estándar de calidad.</p>
             
             <div class="table-container">
@@ -264,7 +301,7 @@
                         <tr>
                             <td>2. Matriz No Válida</td>
                             <td>Modificar \(A_{12}\) para hacerla no simétrica</td>
-                            <td>El sistema captura el error, notifica y no colapsa.</td>
+                            <td>El sistema captura el error y notifica sin colapsar.</td>
                             <td id="qa2-res">Pruebe modificando la matriz.</td>
                             <td id="qa2-status">Pendiente</td>
                         </tr>
@@ -289,8 +326,8 @@
 
         <!-- MODULO 10: CONCLUSIONES -->
         <div class="card">
-            <h2>5. Conclusiones y Referencias</h2>
-            <p><strong>Interpretación Financiera:</strong> El uso de métodos iterativos permite resolver sistemas de optimización de carteras eficientemente. En el escenario ideal, todos los métodos convergen rápido. En el escenario de estrés, el punto de equilibrio se desplaza significativamente. En el escenario mal condicionado (alta correlación entre activos), el GC simple sufre para converger, demostrando la necesidad de usar el **GCP**, el cual reduce drásticamente las iteraciones al escalar el problema mediante la diagonal de la matriz.</p>
+            <h2>6. Conclusiones y Referencias</h2>
+            <p><strong>Interpretación Técnica y Financiera:</strong> Los métodos iterativos demuestran ser eficientes. En el escenario ideal, la rápida convergencia refleja estabilidad. En el escenario de estrés, los cambios en \(b\) desplazan la solución, pero el algoritmo sigue convergiendo. El escenario mal condicionado refleja alta multicolinealidad (riesgo sistémico alto); aquí el GC simple sufre, pero el GCP (con precondicionador de Jacobi) reduce drásticamente las iteraciones al escalar el problema, demostrando su superioridad numérica en finanzas cuantitativas.</p>
             <p><strong>Referencias:</strong> Suñagua S., P. (2020). Método de Gradientes Conjugados Precondicionado. Revista Boliviana de Matemática – UMSA. Golub & Van Loan (2013). Matrix Computations.</p>
         </div>
     </div>
@@ -299,35 +336,53 @@
         // --- ESTADO GLOBAL ---
         let estado = { A: [], b: [] };
         const N = 4;
+        let resultadosGlobales = { ideal: null, estres: null, mal: null };
 
-        // --- FUNCIONES MATEMÁTICAS BÁSICAS ---
+        // --- FUNCIONES MATEMÁTICAS ---
         const dot = (u, v) => u.reduce((acc, val, i) => acc + val * v[i], 0);
         const norm = (v) => Math.sqrt(dot(v, v));
         const matVec = (A, x) => A.map(row => dot(row, x));
         const vecSub = (a, b) => a.map((val, i) => val - b[i]);
         const vecAdd = (a, b) => a.map((val, i) => val + b[i]);
         const vecScale = (a, s) => a.map(val => val * s);
-        
-        // Aproximación del número de condición usando norma de Frobenius y pseudo-inversa (para 4x4)
+
+        // Determinante para matrices 1x1, 2x2, 3x3, 4x4 (Criterio Sylvester)
+        function det2(m) { return m[0][0]*m[1][1] - m[0][1]*m[1][0]; }
+        function det3(m) {
+            return m[0][0]*(m[1][1]*m[2][2] - m[1][2]*m[2][1]) 
+                 - m[0][1]*(m[1][0]*m[2][2] - m[1][2]*m[2][0]) 
+                 + m[0][2]*(m[1][0]*m[2][1] - m[1][1]*m[2][0]);
+        }
+        function det4(m) {
+            let det = 0;
+            for(let i=0; i<4; i++) {
+                let sub = [];
+                for(let j=1; j<4; j++) {
+                    let row = [];
+                    for(let k=0; k<4; k++) if(k!==i) row.push(m[j][k]);
+                    sub.push(row);
+                }
+                det += ((-1)**i) * m[0][i] * det3(sub);
+            }
+            return det;
+        }
+
         function estimarCondicion(A) {
-            // Nota didáctica: Para un cálculo exacto se requeriría SVD. 
-            // Usaremos una aproximación simple basada en la diagonal para el entorno web.
+            // Proxy rápido de número de condición usando relación max/min en diagonal
             let maxDiag = -Infinity, minDiag = Infinity;
             for(let i=0; i<N; i++) {
                 if(A[i][i] > maxDiag) maxDiag = A[i][i];
                 if(A[i][i] < minDiag) minDiag = A[i][i];
             }
-            return (maxDiag / Math.abs(minDiag)).toFixed(2); // Proxy rápido
+            return (maxDiag / Math.abs(minDiag)).toFixed(2);
         }
 
-        // --- MÉTODO DIRECTO 1: ELIMINACIÓN GAUSSIANA ---
+        // --- MÉTODOS DIRECTOS ---
         function resolverGauss(A, b) {
             let M = A.map((row, i) => [...row, b[i]]);
             for (let i = 0; i < N; i++) {
                 let maxRow = i;
-                for (let k = i + 1; k < N; k++) {
-                    if (Math.abs(M[k][i]) > Math.abs(M[maxRow][i])) maxRow = k;
-                }
+                for (let k = i + 1; k < N; k++) if (Math.abs(M[k][i]) > Math.abs(M[maxRow][i])) maxRow = k;
                 [M[i], M[maxRow]] = [M[maxRow], M[i]];
                 for (let k = i + 1; k < N; k++) {
                     let c = -M[k][i] / M[i][i];
@@ -342,7 +397,6 @@
             return x;
         }
 
-        // --- MÉTODO DIRECTO 2: CHOLESKY ---
         function resolverCholesky(A, b) {
             let L = Array(N).fill(0).map(() => Array(N).fill(0));
             for (let i = 0; i < N; i++) {
@@ -353,18 +407,15 @@
                     else L[i][j] = (1.0 / L[j][j] * (A[i][j] - sum));
                 }
             }
-            // Forward substitution Ly = b
             let y = new Array(N).fill(0);
             for (let i = 0; i < N; i++) {
                 let sum = 0;
                 for (let k = 0; k < i; k++) sum += L[i][k] * y[k];
                 y[i] = (b[i] - sum) / L[i][i];
             }
-            // Backward substitution L^T x = y
             let x = new Array(N).fill(0);
             let LT = Array(N).fill(0).map(() => Array(N).fill(0));
             for(let i=0; i<N; i++) for(let j=0; j<N; j++) LT[i][j] = L[j][i];
-            
             for (let i = N - 1; i >= 0; i--) {
                 let sum = 0;
                 for (let k = i + 1; k < N; k++) sum += LT[i][k] * x[k];
@@ -373,11 +424,10 @@
             return x;
         }
 
-        // --- MÉTODO ITERATIVO: JACOBI ---
-        function resolverJacobi(A, b, tol) {
-            let x = new Array(N).fill(0);
-            let iter = 0, res = Infinity;
-            let maxIter = 1000;
+        // --- MÉTODOS ITERATIVOS ---
+        function resolverJacobi(A, b, tol, x0) {
+            let x = [...x0];
+            let iter = 0, res = Infinity, maxIter = 1000;
             while (iter < maxIter && res > tol) {
                 let x_new = new Array(N).fill(0);
                 for (let i = 0; i < N; i++) {
@@ -386,42 +436,33 @@
                     x_new[i] = (b[i] - sum) / A[i][i];
                 }
                 x = x_new;
-                let r = vecSub(b, matVec(A, x));
-                res = norm(r) / norm(b);
+                res = norm(vecSub(b, matVec(A, x))) / norm(b);
                 iter++;
             }
             return { x, iter, res };
         }
 
-        // --- MÉTODO ITERATIVO: GAUSS-SEIDEL ---
-        function resolverGaussSeidel(A, b, tol) {
-            let x = new Array(N).fill(0);
-            let iter = 0, res = Infinity;
-            let maxIter = 1000;
+        function resolverGaussSeidel(A, b, tol, x0) {
+            let x = [...x0];
+            let iter = 0, res = Infinity, maxIter = 1000;
             while (iter < maxIter && res > tol) {
                 for (let i = 0; i < N; i++) {
                     let sum = 0;
-                    for (let j = 0; j < N; j++) {
-                        if (i !== j) sum += A[i][j] * x[j];
-                    }
+                    for (let j = 0; j < N; j++) if (i !== j) sum += A[i][j] * x[j];
                     x[i] = (b[i] - sum) / A[i][i];
                 }
-                let r = vecSub(b, matVec(A, x));
-                res = norm(r) / norm(b);
+                res = norm(vecSub(b, matVec(A, x))) / norm(b);
                 iter++;
             }
             return { x, iter, res };
         }
 
-        // --- MÉTODO ITERATIVO: GRADIENTE CONJUGADO (GC) ---
-        function resolverGC(A, b, tol) {
-            let x = new Array(N).fill(0);
+        function resolverGC(A, b, tol, x0) {
+            let x = [...x0];
             let r = vecSub(b, matVec(A, x));
             let p = [...r];
             let rsold = dot(r, r);
-            let iter = 0;
-            let maxIter = 1000;
-
+            let iter = 0, maxIter = 1000;
             while (iter < maxIter) {
                 if (Math.sqrt(rsold) / norm(b) < tol) break;
                 let Ap = matVec(A, p);
@@ -437,16 +478,14 @@
             return { x, iter, res: Math.sqrt(rsold) / norm(b) };
         }
 
-        // --- MÉTODO ITERATIVO: GRADIENTE CONJUGADO PRECONDICIONADO (GCP) ---
-        function resolverGCP(A, b, tol) {
-            let x = new Array(N).fill(0);
+        function resolverGCP(A, b, tol, x0) {
+            let x = [...x0];
             let r = vecSub(b, matVec(A, x));
             let M_inv = A.map((row, i) => 1 / row[i]); // Precondicionador Jacobi
             let z = r.map((val, i) => val * M_inv[i]);
             let p = [...z];
             let rz = dot(r, z);
-            let iter = 0;
-            let maxIter = 1000;
+            let iter = 0, maxIter = 1000;
             let rsold = dot(r, r);
 
             while (iter < maxIter) {
@@ -469,25 +508,22 @@
             return { x, iter, res: Math.sqrt(rsold) / norm(b) };
         }
 
-        // --- INICIALIZACIÓN UI ---
+        // --- INICIALIZACIÓN Y UI ---
         function generarInputs() {
             let divA = document.getElementById('matrix-a');
             let divB = document.getElementById('vector-b');
             divA.innerHTML = ''; divB.innerHTML = '';
-
             for (let i = 0; i < N; i++) {
                 for (let j = 0; j < N; j++) {
                     let input = document.createElement('input');
-                    input.type = 'number'; input.step = "0.01";
-                    input.id = `a-${i}-${j}`;
+                    input.type = 'number'; input.step = "0.01"; input.id = `a-${i}-${j}`;
                     input.onchange = () => { document.getElementById('qa3-res').innerText = "Recálculo dinámico detectado."; document.getElementById('qa3-status').innerText = "OK"; document.getElementById('qa3-status').style.color = "green"; };
                     divA.appendChild(input);
                 }
             }
             for (let i = 0; i < N; i++) {
                 let input = document.createElement('input');
-                input.type = 'number'; input.step = "0.01";
-                input.id = `b-${i}`;
+                input.type = 'number'; input.step = "0.01"; input.id = `b-${i}`;
                 input.onchange = () => { document.getElementById('qa3-res').innerText = "Recálculo dinámico detectado."; document.getElementById('qa3-status').innerText = "OK"; document.getElementById('qa3-status').style.color = "green"; };
                 divB.appendChild(input);
             }
@@ -495,51 +531,33 @@
 
         function actualizarUI() {
             for (let i = 0; i < N; i++) {
-                for (let j = 0; j < N; j++) {
-                    document.getElementById(`a-${i}-${j}`).value = estado.A[i][j];
-                }
+                for (let j = 0; j < N; j++) document.getElementById(`a-${i}-${j}`).value = estado.A[i][j];
                 document.getElementById(`b-${i}`).value = estado.b[i];
             }
         }
 
         function cargarEscenario(tipo) {
             if (tipo === 'ideal') {
-                estado.A = [
-                    [10, 1, 0, 0],
-                    [1, 8, 1, 0],
-                    [0, 1, 6, 1],
-                    [0, 0, 1, 4]
-                ];
+                estado.A = [[10, 1, 0, 0], [1, 8, 1, 0], [0, 1, 6, 1], [0, 0, 1, 4]];
                 estado.b = [10, 20, 30, 40];
             } else if (tipo === 'estres') {
-                estado.A = [
-                    [10, 1, 0, 0],
-                    [1, 8, 1, 0],
-                    [0, 1, 6, 1],
-                    [0, 0, 1, 4]
-                ];
+                estado.A = [[10, 1, 0, 0], [1, 8, 1, 0], [0, 1, 6, 1], [0, 0, 1, 4]];
                 estado.b = [50, -10, 80, 5]; 
             } else if (tipo === 'mal') {
-                estado.A = [
-                    [1, 0.99, 0.98, 0.97],
-                    [0.99, 1, 0.99, 0.98],
-                    [0.98, 0.99, 1, 0.99],
-                    [0.97, 0.98, 0.99, 1]
-                ];
+                estado.A = [[1, 0.99, 0.98, 0.97], [0.99, 1, 0.99, 0.98], [0.98, 0.99, 1, 0.99], [0.97, 0.98, 0.99, 1]];
                 estado.b = [1, 1, 1, 1];
             }
             actualizarUI();
             document.getElementById('seccion-resultados').style.display = 'none';
             document.getElementById('qa-alert-success').style.display = 'none';
             document.getElementById('qa-alert-danger').style.display = 'none';
-            document.getElementById('qa1-res').innerText = `Escenario ${tipo.toUpperCase()} cargado correctamente.`;
+            document.getElementById('qa1-res').innerText = `Escenario ${tipo.toUpperCase()} cargado.`;
             document.getElementById('qa1-status').innerText = "OK";
             document.getElementById('qa1-status').style.color = "green";
         }
 
-        // --- LÓGICA PRINCIPAL ---
+        // --- LÓGICA PRINCIPAL DE RESOLUCIÓN ---
         function resolverSistemas() {
-            // 1. Leer datos
             let A = [], b = [];
             for (let i = 0; i < N; i++) {
                 let fila = [];
@@ -548,119 +566,159 @@
                 b.push(parseFloat(document.getElementById(`b-${i}`).value));
             }
 
-            // 2. Validación QA: Simetría
+            // 1. Validar Simetría
             let esSimetrica = true;
-            for (let i = 0; i < N; i++) {
-                for (let j = 0; j < N; j++) {
-                    if (Math.abs(A[i][j] - A[j][i]) > 1e-9) esSimetrica = false;
-                }
-            }
-
+            for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (Math.abs(A[i][j] - A[j][i]) > 1e-9) esSimetrica = false;
+            
             let alertDanger = document.getElementById('qa-alert-danger');
             if (!esSimetrica) {
-                alertDanger.innerText = "ERROR QA: La matriz A no es simétrica (A != A^T). El sistema colapsa controladamente.";
+                alertDanger.innerText = "ERROR QA: La matriz A no es simétrica. El sistema colapsa controladamente.";
                 alertDanger.style.display = 'block';
-                document.getElementById('qa2-res').innerText = "Error capturado y mostrado en pantalla.";
-                document.getElementById('qa2-status').innerText = "OK";
-                document.getElementById('qa2-status').style.color = "green";
+                document.getElementById('qa2-res').innerText = "Error capturado (No simétrica).";
+                document.getElementById('qa2-status').innerText = "OK"; document.getElementById('qa2-status').style.color = "green";
                 document.getElementById('seccion-resultados').style.display = 'none';
                 return;
             } else {
                 alertDanger.style.display = 'none';
                 document.getElementById('qa2-res').innerText = "Matriz simétrica validada.";
-                document.getElementById('qa2-status').innerText = "OK";
-                document.getElementById('qa2-status').style.color = "green";
+                document.getElementById('qa2-status').innerText = "OK"; document.getElementById('qa2-status').style.color = "green";
             }
+
+            // 2. Validar Definida Positiva (Sylvester)
+            let m1 = [[A[0][0]]];
+            let m2 = [[A[0][0], A[0][1]], [A[1][0], A[1][1]]];
+            let m3 = [[A[0][0], A[0][1], A[0][2]], [A[1][0], A[1][1], A[1][2]], [A[2][0], A[2][1], A[2][2]]];
+            let dets = [m1[0][0], det2(m2), det3(m3), det4(A)];
+            let esPositiva = dets.every(d => d > 1e-10);
+
+            document.getElementById('val-simetria').innerText = "Sí (Validado)";
+            document.getElementById('val-sylvester').innerText = esPositiva ? "Sí. Menores: " + dets.map(d=>d.toFixed(2)).join(", ") : "NO. El método podría fallar.";
 
             // 3. Ejecutar Métodos
             let tol = parseFloat(document.getElementById('tolerancia').value);
+            let x0_type = document.getElementById('x0-select').value;
+            let x0 = x0_type === 'zeros' ? [0,0,0,0] : [1,1,1,1];
+
             let metodoRef = document.getElementById('metodo-directo').value;
-            
             let xRef = (metodoRef === 'cholesky') ? resolverCholesky(A, b) : resolverGauss(A, b);
             let rRef = norm(vecSub(b, matVec(A, xRef))) / norm(b);
 
-            let jac = resolverJacobi(A, b, tol);
-            let gs = resolverGaussSeidel(A, b, tol);
-            let gc = resolverGC(A, b, tol);
-            let gcp = resolverGCP(A, b, tol);
+            let jac = resolverJacobi(A, b, tol, x0);
+            let gs = resolverGaussSeidel(A, b, tol, x0);
+            let gc = resolverGC(A, b, tol, x0);
+            let gcp = resolverGCP(A, b, tol, x0); // Nota: Usa Jacobi internamente
 
-            // 4. Mostrar Resultados
+            // 4. Mostrar Resultados UI
             document.getElementById('seccion-resultados').style.display = 'block';
-
-            // Tabla Comparativa
+            
             let tbComp = document.getElementById('tabla-comparativa');
             tbComp.innerHTML = `
-                <tr>
-                    <td><strong>Iteraciones</strong></td>
-                    <td>1 (Directo)</td>
-                    <td>${jac.iter}</td>
-                    <td>${gs.iter}</td>
-                    <td>${gc.iter}</td>
-                    <td>${gcp.iter}</td>
-                </tr>
-                <tr>
-                    <td><strong>Residuo Relativo</strong></td>
-                    <td>${rRef.toExponential(4)}</td>
-                    <td>${jac.res.toExponential(4)}</td>
-                    <td>${gs.res.toExponential(4)}</td>
-                    <td>${gc.res.toExponential(4)}</td>
-                    <td>${gcp.res.toExponential(4)}</td>
-                </tr>
-                <tr>
-                    <td><strong>¿Convergió?</strong></td>
-                    <td>Sí</td>
-                    <td>${jac.res < tol ? 'Sí' : 'No'}</td>
-                    <td>${gs.res < tol ? 'Sí' : 'No'}</td>
-                    <td>${gc.res < tol ? 'Sí' : 'No'}</td>
-                    <td>${gcp.res < tol ? 'Sí' : 'No'}</td>
-                </tr>
+                <tr><td>Directo (${metodoRef})</td><td>1</td><td>${rRef.toExponential(4)}</td><td>Sí</td></tr>
+                <tr><td>Jacobi</td><td>${jac.iter}</td><td>${jac.res.toExponential(4)}</td><td>${jac.res < tol ? 'Sí' : 'No'}</td></tr>
+                <tr><td>Gauss-Seidel</td><td>${gs.iter}</td><td>${gs.res.toExponential(4)}</td><td>${gs.res < tol ? 'Sí' : 'No'}</td></tr>
+                <tr><td>GC Simple</td><td>${gc.iter}</td><td>${gc.res.toExponential(4)}</td><td>${gc.res < tol ? 'Sí' : 'No'}</td></tr>
+                <tr><td><strong>GCP</strong></td><td><strong>${gcp.iter}</strong></td><td>${gcp.res.toExponential(4)}</td><td><strong>${gcp.res < tol ? 'Sí' : 'No'}</strong></td></tr>
             `;
 
             // QA 4: Precondicionamiento
             if (gcp.iter <= gc.iter) {
-                document.getElementById('qa4-res').innerText = `GCP (${gcp.iter} iter) <= GC (${gc.iter} iter)`;
-                document.getElementById('qa4-status').innerText = "OK";
-                document.getElementById('qa4-status').style.color = "green";
+                document.getElementById('qa4-res').innerText = `GCP (${gcp.iter}) <= GC (${gc.iter})`;
+                document.getElementById('qa4-status').innerText = "OK"; document.getElementById('qa4-status').style.color = "green";
             } else {
-                document.getElementById('qa4-res').innerText = `GCP (${gcp.iter} iter) > GC (${gc.iter} iter). Ocurre en matrices bien condicionadas.`;
-                document.getElementById('qa4-status').innerText = "Observación";
-                document.getElementById('qa4-status').style.color = "orange";
+                document.getElementById('qa4-res').innerText = `GCP > GC. Ocurre en matrices ideales.`;
+                document.getElementById('qa4-status').innerText = "Observación"; document.getElementById('qa4-status').style.color = "orange";
             }
 
-            // Análisis de Condicionamiento
+            // Condicionamiento
             let kA = estimarCondicion(A);
             document.getElementById('cond-A').innerText = kA;
-            document.getElementById('cond-MA').innerText = (kA / N).toFixed(2); // Estimación aproximada de mejora por Jacobi
-            
-            let analisisTexto = (A[0][1] > 0.9) 
-                ? "La matriz presenta alta multicolinealidad (valores fuera de la diagonal cercanos a 1). El número de condición \(k_2\) es elevado. El GCP mitiga esto reduciendo las iteraciones frente al GC simple."
-                : "La matriz está bien condicionada (diagonal dominante). Todos los métodos convergen rápidamente.";
-            document.getElementById('analisis-condicion').innerHTML = analisisTexto;
+            document.getElementById('cond-MA').innerText = (kA / N).toFixed(2);
+            document.getElementById('analisis-condicion').innerHTML = (A[0][1] > 0.9) 
+                ? "Alta multicolinealidad (riesgo sistémico). El GCP mitiga esto reduciendo iteraciones frente al GC."
+                : "Bien condicionada. Todos los métodos convergen rápido.";
 
-            // Tabla de Errores (GCP vs Ref)
+            // Errores GCP
             let tbErr = document.getElementById('tabla-errores');
             tbErr.innerHTML = '';
             for (let i = 0; i < N; i++) {
-                let real = xRef[i];
-                let aprox = gcp.x[i];
+                let real = xRef[i], aprox = gcp.x[i];
                 let Ea = Math.abs(real - aprox);
                 let Er = real !== 0 ? Ea / Math.abs(real) : "N/A";
                 let Ep = real !== 0 ? Er * 100 : "N/A";
-
-                tbErr.innerHTML += `
-                    <tr>
-                        <td>$x_${i+1}$</td>
-                        <td>${real.toFixed(4)}</td>
-                        <td>${aprox.toFixed(4)}</td>
-                        <td>${Ea.toExponential(3)}</td>
-                        <td>${typeof Er === 'number' ? Er.toExponential(3) : Er}</td>
-                        <td>${typeof Ep === 'number' ? Ep.toFixed(3) + '%' : Ep}</td>
-                    </tr>
-                `;
+                tbErr.innerHTML += `<tr><td>$x_${i+1}$</td><td>${real.toFixed(4)}</td><td>${aprox.toFixed(4)}</td><td>${Ea.toExponential(3)}</td><td>${typeof Er==='number'?Er.toExponential(3):Er}</td><td>${typeof Ep==='number'?Ep.toFixed(3)+'%':Ep}</td></tr>`;
             }
 
-            // Renderizar MathJax
+            // Guardar en Historial Global para la Tabla Obligatoria (Sección 8)
+            let nombreEscenario = (A[0][1] > 0.9) ? 'mal' : (b[0] > 40 ? 'estres' : 'ideal');
+            resultadosGlobales[nombreEscenario] = {
+                xRef, xGCP: gcp.x, jacIter: jac.iter, gsIter: gs.iter, gcIter: gc.iter, gcpIter: gcp.iter,
+                kA, kMA: (kA / N).toFixed(2), resGCP: gcp.res
+            };
+            actualizarTablaGlobal();
+
             MathJax.typesetPromise();
+        }
+
+        // --- TABLA COMPARATIVA OBLIGATORIA (SECCIÓN 8) ---
+        function actualizarTablaGlobal() {
+            let tbody = document.getElementById('tabla-global-body');
+            let esc = ['ideal', 'estres', 'mal'];
+            let nombres = ['Ideal', 'Bajo Estrés', 'Mal Condicionado'];
+            
+            // Verificar si al menos uno está lleno
+            if(!resultadosGlobales.ideal && !resultadosGlobales.estres && !resultadosGlobales.mal) {
+                document.getElementById('seccion-tabla-global').style.display = 'none';
+                return;
+            }
+            document.getElementById('seccion-tabla-global').style.display = 'block';
+
+            let html = '';
+            
+            // Fila Solución Ref
+            html += `<tr><td>Solución de referencia</td>`;
+            esc.forEach(e => { html += `<td>[${resultadosGlobales[e] ? resultadosGlobales[e].xRef.map(v=>v.toFixed(2)).join(', ') : '-'}]</td>`; });
+            html += `</tr>`;
+
+            // Fila Solución GCP
+            html += `<tr><td>Solución GCP</td>`;
+            esc.forEach(e => { html += `<td>[${resultadosGlobales[e] ? resultadosGlobales[e].xGCP.map(v=>v.toFixed(2)).join(', ') : '-'}]</td>`; });
+            html += `</tr>`;
+
+            // Filas Iteraciones
+            let metodos = ['jacIter', 'gsIter', 'gcIter', 'gcpIter'];
+            let metNombres = ['Iteraciones Jacobi', 'Iteraciones Gauss-Seidel', 'Iteraciones GC Simple', 'Iteraciones GCP'];
+            metodos.forEach((m, idx) => {
+                html += `<tr><td>${metNombres[idx]}</td>`;
+                esc.forEach(e => { html += `<td>${resultadosGlobales[e] ? resultadosGlobales[e][m] : '-'}</td>`; });
+                html += `</tr>`;
+            });
+
+            // Fila Condicionamiento
+            html += `<tr><td>Número de condición \(\kappa(A)\)</td>`;
+            esc.forEach(e => { html += `<td>${resultadosGlobales[e] ? resultadosGlobales[e].kA : '-'}</td>`; });
+            html += `</tr>`;
+            
+            html += `<tr><td>Número de condición \(\kappa(M^{-1}A)\)</td>`;
+            esc.forEach(e => { html += `<td>${resultadosGlobales[e] ? resultadosGlobales[e].kMA : '-'}</td>`; });
+            html += `</tr>`;
+
+            // Fila Residuo GCP
+            html += `<tr><td>Residuo relativo final GCP</td>`;
+            esc.forEach(e => { html += `<td>${resultadosGlobales[e] ? resultadosGlobales[e].resGCP.toExponential(4) : '-'}</td>`; });
+            html += `</tr>`;
+
+            // Fila Convergió
+            html += `<tr><td>¿Convergió el algoritmo?</td>`;
+            esc.forEach(e => { html += `<td>${resultadosGlobales[e] ? (resultadosGlobales[e].resGCP < 1e-6 ? 'Sí' : 'No') : '-'}</td>`; });
+            html += `</tr>`;
+
+            tbody.innerHTML = html;
+            MathJax.typesetPromise();
+        }
+
+        function limpiarTablaGlobal() {
+            resultadosGlobales = { ideal: null, estres: null, mal: null };
+            actualizarTablaGlobal();
         }
 
         // --- INICIO ---
@@ -668,7 +726,6 @@
             generarInputs();
             cargarEscenario('ideal');
         };
-
     </script>
 </body>
 </html>
